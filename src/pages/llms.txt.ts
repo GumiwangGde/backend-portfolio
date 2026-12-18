@@ -6,7 +6,7 @@ import { technicalSkills } from "../data/skills";
 import { projects } from "../data/projects";
 
 export const GET: APIRoute = ({ site }) => {
-  const baseUrl = site?.toString().replace(/\/$/, "") ?? "https://portfolio.gugum.my.id";
+  const baseUrl = site?.toString().replace(/\/$/, "") ?? "https://gugum.portfolio.my.id";
 
   const lines: string[] = [
     `# ${profile.name}`,

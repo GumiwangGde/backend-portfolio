@@ -10,6 +10,6 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()]
   },
-  site: 'https://portfolio.gugum.my.id',
+  site: 'https://gugum.portfolio.my.id',
   integrations: [sitemap()]
 });

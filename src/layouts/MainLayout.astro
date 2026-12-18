@@ -20,7 +20,7 @@ const {
 } = Astro.props;
 
 const currentYear = new Date().getFullYear();
-const siteUrl = Astro.site?.toString().replace(/\/$/, "") ?? "https://portfolio.gugum.my.id";
+const siteUrl = Astro.site?.toString().replace(/\/$/, "") ?? "https://gugum.portfolio.my.id";
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
 
 const jsonLd = {

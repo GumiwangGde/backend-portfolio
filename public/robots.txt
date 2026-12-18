@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://portfolio.gugum.my.id/sitemap-index.xml
+Sitemap: https://gugum.portfolio.my.id/sitemap-index.xml
