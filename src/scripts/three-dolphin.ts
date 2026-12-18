@@ -15,7 +15,7 @@ export function initThreeDolphin(containerId: string) {
   const height = container.clientHeight || 500;
 
   const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
-  camera.position.set(0, 0.2, 5.0);
+  camera.position.set(0, 0, 5.0);
 
   // 2. Renderer Setup
   const renderer = new THREE.WebGLRenderer({
@@ -177,9 +177,9 @@ export function initThreeDolphin(containerId: string) {
         }
       });
 
-      // Position and Scale (sleek compact size)
+      // Position and Scale (sleek compact size, centered vertically)
       dolphinModel.scale.set(1.1, 1.1, 1.1);
-      dolphinModel.position.set(0, -0.05, 0);
+      dolphinModel.position.set(0, 0.65, 0);
       dolphinModel.rotation.y = -Math.PI / 4; // Friendly dynamic initial angle
 
       // Start Swimming Animation
@@ -280,8 +280,8 @@ export function initThreeDolphin(containerId: string) {
       dolphinModel.rotation.y += (targetRotationY - dolphinModel.rotation.y) * 0.05;
       dolphinModel.rotation.x += (targetRotationX - dolphinModel.rotation.x) * 0.05;
 
-      // Natural organic swimming glide & float
-      dolphinModel.position.y = -0.1 + Math.sin(elapsed * 1.6) * 0.15;
+      // Natural organic swimming glide & float centered vertically
+      dolphinModel.position.y = 0.65 + Math.sin(elapsed * 1.6) * 0.12;
       dolphinModel.position.x = Math.cos(elapsed * 0.9) * 0.1;
       dolphinModel.rotation.z = Math.sin(elapsed * 1.3) * 0.06;
     }

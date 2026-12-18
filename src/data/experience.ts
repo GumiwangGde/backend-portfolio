@@ -10,9 +10,31 @@ export interface WorkExperience {
 
 export const workExperiences: WorkExperience[] = [
   {
+    role: "Junior Full Stack Developer",
+    company: "Kitameraki",
+    period: "November 2026 – Present",
+    type: "fulltime",
+    stack: [
+      "TypeScript",
+      "React",
+      "Fluent UI",
+      "TanStack Query",
+      "Node.js",
+      "Azure Functions",
+      "Cosmos DB",
+      "Turborepo"
+    ],
+    points: [
+      "Developed and enhanced interactive Applicant Tracking System (ATS) workflows in a React and TypeScript monorepo (Turborepo), including multi-step application dialogs (DialogStepper), job opening selection, and candidate creation flows.",
+      "Built and refactored reusable UI components and template management features using Fluent UI and @teamswork/ui, such as RelatedRecordDialog and JobOpeningTemplateEditor for managing linked contacts, organizations, and customizable application form fields.",
+      "Maintained code quality and scalable frontend architecture following Feature-Sliced Design (FSD) principles, deduplicating shared form logic and constants, managing localization keys (i18n), and resolving UI/UX issues across the internal dashboard and public job portal.",
+      "Developed and maintained REST APIs using Node.js and Azure Functions alongside parameterized Azure Cosmos DB queries and schema validation (AJV), ensuring end-to-end TypeScript type safety, strict linting (ESLint & Steiger), and clean Git/PR workflows."
+    ]
+  },
+  {
     role: "Full Stack Developer",
     company: "Freelance",
-    period: "June 2025 – Present",
+    period: "June 2025 – November 2026",
     type: "freelance",
     stack: [
       "Python",

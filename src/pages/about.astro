@@ -1,7 +1,7 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
 import { profile } from "../data/profile";
-import { education, certifications, languages } from "../data/education";
+import { educations, certifications, languages } from "../data/education";
 ---
 
 <MainLayout 
@@ -31,10 +31,10 @@ import { education, certifications, languages } from "../data/education";
         <!-- Copywriting Body Paragraphs -->
         <div class="reveal-3 space-y-3.5 text-sm sm:text-base text-[#6e6e73] font-normal leading-relaxed max-w-3xl pt-1">
           <p>
-            I am a Software Developer with practical experience building full-stack web platforms, distributed backend services, and native-grade mobile applications. My work centers on TypeScript, JavaScript, Node.js, Next.js, Vue 3, Flutter, and PostgreSQL.
+            I'm a Full Stack Developer focused on building reliable web and mobile applications using TypeScript, Node.js, React, Next.js, and PostgreSQL.
           </p>
           <p>
-            Throughout my development experience, I have delivered edge-accelerated caching with sub-20ms redirect response times, atomic database transactions using PostgreSQL locks, secure encrypted session management (AES-256-GCM), and containerized automated CI/CD deployments.
+            I enjoy solving real-world backend and UI problems—from optimizing slow queries and caching to structuring clean, maintainable codebases and automating deployments with Docker.
           </p>
         </div>
 
@@ -43,23 +43,31 @@ import { education, certifications, languages } from "../data/education";
       <!-- Bottom Metric / Details Row (Solidroad Divider Layout) -->
       <div class="pt-6 sm:pt-8 border-t border-black/8 grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-start">
         
-        <!-- Column 1: Education (PENS) -->
+        <!-- Column 1: Education -->
         <div class="reveal-4 md:col-span-4 lg:col-span-3 space-y-3 text-left">
           <span class="text-xs font-semibold uppercase tracking-wider text-[#86868b]">
             Education
           </span>
 
-          <div class="text-3xl sm:text-4xl font-normal text-[#1d1d1f] tracking-tight">
-            3.69 <span class="text-sm text-[#86868b] font-normal">/ 4.00 GPA</span>
-          </div>
+          <div class="space-y-4 pt-0.5">
+            {educations.map((edu, index) => (
+              <div class={`space-y-1.5 ${index > 0 ? "pt-4 border-t border-black/8" : ""}`}>
+                {edu.gpa && (
+                  <div class="text-3xl sm:text-4xl font-normal text-[#1d1d1f] tracking-tight pb-1">
+                    {edu.gpa.split(" / ")[0]} <span class="text-sm text-[#86868b] font-normal">/ {edu.gpa.split(" / ")[1]} GPA</span>
+                  </div>
+                )}
 
-          <div class="space-y-0.5">
-            <h3 class="text-sm sm:text-base font-bold text-[#1d1d1f] tracking-tight">
-              {education.institution}
-            </h3>
-            <p class="text-xs text-[#6e6e73]">
-              {education.degree} • {education.period}
-            </p>
+                <div class="space-y-0.5">
+                  <h3 class="text-sm sm:text-base font-bold text-[#1d1d1f] tracking-tight">
+                    {edu.institution}
+                  </h3>
+                  <p class="text-xs text-[#6e6e73]">
+                    {edu.degree} • {edu.period}
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 

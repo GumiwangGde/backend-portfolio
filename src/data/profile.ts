@@ -30,7 +30,7 @@ export const profile: Profile = {
     "Informatics Engineering (PENS)"
   ],
   summary:
-    "Software Developer with practical experience in full-stack web applications, distributed backend services, and native-grade mobile development. Proficient in TypeScript, JavaScript, Node.js, Next.js, Vue 3, Flutter, and PostgreSQL. Experienced across the software development lifecycle, including sub-20ms edge caching, atomic transaction concurrency, encrypted session security, third-party logistics/payment integrations, and automated CI/CD container deployments.",
+    "Software Engineer specializing in full-stack web, backend, and mobile development with TypeScript, Node.js, Next.js, Vue 3, Flutter, and PostgreSQL, with experience in caching, security, third-party integrations, and CI/CD.",
   tagline: "Software Developer specializing in full-stack web applications, distributed backend services, and mobile development.",
   location: "Bangkalan, Indonesia",
   email: "gugumgde26@gmail.com",
