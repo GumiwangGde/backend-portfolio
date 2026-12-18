@@ -2,6 +2,9 @@
 import Navbar from "../components/Navbar.astro";
 import "../styles/global.css";
 import { profile } from "../data/profile";
+import { workExperiences } from "../data/experience";
+import { educations } from "../data/education";
+import { technicalSkills } from "../data/skills";
 import { ClientRouter } from "astro:transitions";
 
 interface Props {
@@ -17,6 +20,48 @@ const {
 } = Astro.props;
 
 const currentYear = new Date().getFullYear();
+const siteUrl = Astro.site?.toString().replace(/\/$/, "") ?? "https://portfolio.gugum.my.id";
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: profile.name,
+      url: siteUrl,
+      email: profile.email,
+      jobTitle: workExperiences[0]?.role ?? profile.titles[0],
+      description: profile.summary,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Bangkalan",
+        addressCountry: "ID"
+      },
+      worksFor: {
+        "@type": "Organization",
+        name: workExperiences[0]?.company ?? "Kitameraki"
+      },
+      alumniOf: educations.map((edu) => ({
+        "@type": "EducationalOrganization",
+        name: edu.institution
+      })),
+      knowsAbout: technicalSkills.flatMap((group) => group.items),
+      sameAs: [profile.social.github, profile.social.linkedin]
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: `${profile.name} Portfolio`,
+      description: profile.summary,
+      publisher: {
+        "@id": `${siteUrl}/#person`
+      }
+    }
+  ]
+};
 ---
 
 <!doctype html>
@@ -33,12 +78,16 @@ const currentYear = new Date().getFullYear();
     <meta name="author" content={profile.name} />
     <meta name="robots" content="index, follow" />
     
-    <!-- Open Graph -->
+    <!-- Canonical & Open Graph -->
+    <link rel="canonical" href={canonicalUrl} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://portfolio.gugum.my.id/" />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="https://portfolio.gugum.my.id/og-image.jpg" />
+    <meta property="og:image" content={`${siteUrl}/profile-photo.jpg`} />
+
+    <!-- Structured Data (JSON-LD) for SEO & GEO -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
     <!-- Client Router for smooth transitions -->
     <ClientRouter />
